@@ -240,7 +240,7 @@ figcaption b { font-family: var(--font-mono); font-weight: 500; color: var(--ink
 section { border-top-color: transparent; }
 
 /* Project preview reel */
-.reel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 22px; }
+.reel { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 22px; }
 .tile { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: var(--radius); overflow: hidden;
   box-shadow: var(--shadow); text-decoration: none; color: #fff; background: #0b1424; isolation: isolate; }
 .tile, .tile:hover { color: #fff; }
@@ -343,6 +343,52 @@ section { border-top-color: transparent; }
 .job-head > div { display: grid; }
 .logo { width: 48px; height: 48px; object-fit: contain; flex: none; background: #fff; border-radius: 10px; padding: 4px; box-shadow: 0 0 0 1px var(--line); }
 @media print { .logo { width: 30px; height: 30px; padding: 2px; } .job-head { gap: 8px; } }
+
+/* Print: fill pages with each project's best photos */
+@media print {
+  #p-fsae .p-figs figure:nth-child(3),
+  #p-evtol .p-figs figure:nth-child(n+3),
+  #p-cubesat .p-figs figure:nth-child(-n+4) { display: grid !important; }
+  #p-a37 .p-figs figure { display: none !important; }
+  #p-a37 .p-figs figure:nth-child(1), #p-a37 .p-figs figure:nth-child(5), #p-a37 .p-figs figure:nth-child(7) { display: grid !important; }
+  #p-a37 .p-figs figure:nth-child(5), #p-a37 .p-figs figure:nth-child(7) { grid-column: 1 / -1; }
+  #p-a37 .p-figs figure:nth-child(5) img, #p-a37 .p-figs figure:nth-child(7) img { max-height: none; }
+}
+
+@media print {
+  #p-fsae .frame:not(.empty) img { max-height: 1.75in; }
+  #p-fsae .p-figs figure:nth-child(1) { grid-column: 1 / -1 !important; }
+  #p-evtol .frame:not(.empty) img, #p-cubesat .frame:not(.empty) img { max-height: 1.8in; }
+  #p-a37 { grid-template-columns: 1fr !important; }
+  #p-a37 .p-figs { border-left: 0; border-top: 1px dashed var(--line); grid-template-columns: 1fr 1fr !important; }
+  #p-a37 .p-figs figure:nth-child(5) { grid-column: 1 / -1 !important; order: 1; }
+  #p-a37 .p-figs figure:nth-child(7) { grid-column: auto !important; order: 2; }
+  #p-a37 .p-figs figure:nth-child(1) { order: 3; }
+  #p-a37 .p-figs figure:nth-child(1) img { max-height: 1.5in; object-fit: cover; width: 100%; }
+  #p-a37 .p-text ul { columns: 1; }
+}
+
+@media print {
+  #p-cubesat .frame:not(.empty) img { max-height: 2.15in; }
+  .headshot { width: 104px !important; height: 130px !important; }
+  .hero h1 { font-size: 30pt !important; }
+  .hero .about p.lede { font-size: 10pt; line-height: 1.55; }
+  .facts div { padding: 5px 10px; }
+  header.hero { gap: 14px; padding-bottom: 16px; }
+}
+
+@media print {
+  #d-catia .p-figs figure { display: grid !important; }
+  #d-catia .p-figs { grid-template-columns: 1fr 1fr !important; }
+  #d-catia .frame:not(.empty) img { max-height: 1.6in; }
+  .certs { grid-template-columns: repeat(5, 1fr) !important; }
+}
+
+@media print {
+  #p-a37 .p-figs figure:nth-child(7) { grid-column: 1 / -1 !important; }
+  #p-a37 .p-figs figure:nth-child(1) { display: none !important; }
+  .certs .frame:not(.empty) img { max-height: 0.95in !important; }
+}
 </style>
 </head>
 <body>
@@ -353,7 +399,7 @@ section { border-top-color: transparent; }
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#coursework">Coursework</a></li>
+      <li><a href="#coursework">Coursework &amp; Training</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certifications">Certifications</a></li>
@@ -390,7 +436,7 @@ section { border-top-color: transparent; }
       <a class="btn primary" href="#projects">See the work</a>
       <a class="btn" href="https://www.linkedin.com/in/andrew-cao-/">LinkedIn</a>
       <a class="btn" href="Andrew_Cao_Resume_2026.3.pdf">Résumé (PDF)</a>
-      <a class="btn" href="Andrew_Cao_Portfolio.pdf">Portfolio (PDF)</a>
+      <a class="btn" href="Andrew_Cao_Portfolio_2026.pdf">Portfolio (PDF)</a>
     </div>
     <div class="reel" role="list" aria-label="Project previews">
       <a class="tile" role="listitem" href="#p-fsae"><img src="fsae-full-car.png" alt="" loading="lazy"><span class="tile-n mono">01</span><span class="tile-t"><b>Bronco FSAE Electric</b><small>CFD · SolidWorks</small></span></a>
@@ -398,6 +444,7 @@ section { border-top-color: transparent; }
       <a class="tile" role="listitem" href="#p-cubesat"><img src="cubesat-tracker-closeup.jpg" alt="" loading="lazy"><span class="tile-n mono">03</span><span class="tile-t"><b>Sun-Tracking CubeSat</b><small>Arduino · Simulink</small></span></a>
       <a class="tile" role="listitem" href="#p-a37"><img src="a37-team-wind-tunnel.jpg" alt="" loading="lazy"><span class="tile-n mono">04</span><span class="tile-t"><b>A-37 &amp; F-22 Tunnel Testing</b><small>Systems eng. · Wind tunnel</small></span></a>
       <a class="tile" role="listitem" href="#c-aro4080"><img src="fea-circular-plate-mode1.jpg" alt="" loading="lazy"><span class="tile-n mono">05</span><span class="tile-t"><b>ARO 4080 FEA</b><small>Femap · Nastran</small></span></a>
+      <a class="tile" role="listitem" href="#d-catia"><img src="catia-front-wheel-assembly.jpg" alt="" loading="lazy"><span class="tile-n mono">06</span><span class="tile-t"><b>CATIA Training</b><small>3DEXPERIENCE</small></span></a>
     </div>
   </header>
 
@@ -583,7 +630,7 @@ section { border-top-color: transparent; }
   </section>
 
   <section id="coursework">
-    <div class="sec-head"><span class="mono">02</span><h2>Coursework</h2></div>
+    <div class="sec-head"><span class="mono">02</span><h2>Coursework &amp; Training</h2></div>
 
     <div class="course-list">
       <h3 class="mono">Relevant coursework</h3>
@@ -620,6 +667,44 @@ section { border-top-color: transparent; }
         <figure class="fig">
           <button class="frame" type="button" data-file="fea-truss-beam-stress.jpg"><img src="fea-truss-beam-stress.jpg" alt="Nine-member truss modeled with beam elements under three 5,000 lb loads, colored by combined stress"></button>
           <figcaption><b>FIG C.3</b>Beam-element truss under 3 × 5,000 lb, combined stress</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- COURSE: CATIA training -->
+    <article class="project" id="d-catia">
+      <div class="p-text">
+        <div class="p-meta mono"><span>Dassault Systèmes · 3DEXPERIENCE</span><span>Nov 2026</span></div>
+        <h3>CATIA Associate Certification Training</h3>
+        <span class="role">Training models · Earned Certified CATIA Core Mechanical Engineer – Associate</span>
+        <ul>
+          <li>Completed the CATIA Core Mechanical Engineer training to prepare for the Associate certification, modeling motorcycle front-end parts on the 3DEXPERIENCE platform: front wheel, brake discs, triple tree, front fork, front fender and headlight bracket.</li>
+          <li>Assembled the front wheel from the tire, rim and two drilled brake discs, constrained with engineering connections and a revolute joint.</li>
+          <li>Built the front fender as a surface model using revolve, extrude, trim, edge fillet, split and symmetry features.</li>
+          <li>Designed the headlight bracket in Sheet Metal Design with a flange, stiffening bead, circular stamp, holes and a cutout, then unfolded it into a DXF flat pattern with bend lines.</li>
+        </ul>
+        <div class="metrics">
+          <span class="metric">Certified Associate · Nov 2026</span>
+          <span class="metric">5 CATIA apps</span>
+        </div>
+        <div class="tools"><span>Part Design</span><span>Assembly Design</span><span>Generative Shape Design</span><span>Sheet Metal Design</span><span>Drafting</span></div>
+      </div>
+      <div class="p-figs">
+        <figure class="fig">
+          <button class="frame" type="button" data-file="catia-front-wheel-assembly.jpg"><img src="catia-front-wheel-assembly.jpg" alt="CATIA assembly of a motorcycle front wheel with tire, rim, two drilled brake discs and a revolute joint"></button>
+          <figcaption><b>FIG D.1</b>Front wheel assembly: tire, rim and dual brake discs (Assembly Design)</figcaption>
+        </figure>
+        <figure class="fig">
+          <button class="frame" type="button" data-file="catia-front-fender-surfaces.jpg"><img src="catia-front-fender-surfaces.jpg" alt="CATIA surface model of a motorcycle front fender built from revolve, extrude, trim, fillet, split and symmetry features"></button>
+          <figcaption><b>FIG D.2</b>Front fender surface model (Generative Shape Design)</figcaption>
+        </figure>
+        <figure class="fig">
+          <button class="frame" type="button" data-file="catia-headlight-bracket-sheet-metal.jpg"><img src="catia-headlight-bracket-sheet-metal.jpg" alt="CATIA sheet metal headlight bracket with a flange, stiffening bead, cutout and stamped holes"></button>
+          <figcaption><b>FIG D.3</b>Headlight bracket with flange, stamps and cutout (Sheet Metal Design)</figcaption>
+        </figure>
+        <figure class="fig">
+          <button class="frame" type="button" data-file="catia-headlight-bracket-flat-pattern.jpg"><img src="catia-headlight-bracket-flat-pattern.jpg" alt="Flat pattern DXF drawing of the headlight bracket with bend lines and angles"></button>
+          <figcaption><b>FIG D.4</b>Headlight bracket flat pattern exported to DXF (Drafting)</figcaption>
         </figure>
       </div>
     </article>
@@ -672,7 +757,7 @@ section { border-top-color: transparent; }
       </div>
       <div class="skill-group">
         <h3>Design &amp; hardware</h3>
-        <div class="chips"><span class="chip">SolidWorks</span><span class="chip">Autodesk Fusion 360</span><span class="chip">3DEXPERIENCE</span><span class="chip">CAD and component design</span><span class="chip">Hardware assembly</span><span class="chip">Arduino</span><span class="chip">Structures testing and data analysis</span></div>
+        <div class="chips"><span class="chip">CATIA (3DEXPERIENCE)</span><span class="chip">Part and Assembly Design</span><span class="chip">Generative Shape Design (surfacing)</span><span class="chip">Sheet Metal Design</span><span class="chip">Drafting and DXF flat patterns</span><span class="chip">SolidWorks</span><span class="chip">Autodesk Fusion 360</span><span class="chip">3DEXPERIENCE</span><span class="chip">CAD and component design</span><span class="chip">Hardware assembly</span><span class="chip">Arduino</span><span class="chip">Structures testing and data analysis</span></div>
       </div>
       <div class="skill-group">
         <h3>Systems engineering</h3>
@@ -689,16 +774,16 @@ section { border-top-color: transparent; }
     <div class="sec-head"><span class="mono">05</span><h2>Certifications</h2></div>
     <div class="certs">
       <figure class="fig cert">
+        <button class="frame" type="button" data-file="catia-associate-cert.jpg"><img src="catia-associate-cert.jpg" alt="Dassault Systemes certificate: Andrew Cao, Certified CATIA Core Mechanical Engineer - Associate, issued November 27, 2026"></button>
+        <figcaption><b>Certified CATIA Core Mechanical Engineer – Associate</b><br>Dassault Systèmes · Nov 2026 · <a href="https://www.credly.com/badges/9ab68148-151f-4673-8797-4bc3d0ac03a8">Verify on Credly</a></figcaption>
+      </figure>
+      <figure class="fig cert">
         <button class="frame" type="button" data-file="matlab-simulink-skills-cert.jpg"><img src="matlab-simulink-skills-cert.jpg" alt="MathWorks certificate: Andrew Cao completed the MATLAB Skills for Simulink Modeling learning path, 19 November 2026"></button>
         <figcaption><b>MATLAB Skills for Simulink Modeling</b><br>MathWorks Training Services · 7.5-hour learning path · Nov 2026</figcaption>
       </figure>
       <figure class="fig cert">
         <button class="frame" type="button" data-file="matlab-programming-cert.jpg"><img src="matlab-programming-cert.jpg" alt="MathWorks certificate: Andrew Cao completed the Programming in MATLAB learning path, 19 November 2026"></button>
         <figcaption><b>Programming in MATLAB</b><br>MathWorks Training Services · 4-hour learning path · Nov 2026</figcaption>
-      </figure>
-      <figure class="fig cert">
-        <button class="frame" type="button" data-file="matlab-onramp-cert.jpg"><img src="matlab-onramp-cert.jpg" alt="MathWorks course completion certificate: Andrew Cao completed 100% of MATLAB Onramp, 18 November 2026"></button>
-        <figcaption><b>MATLAB Onramp</b><br>MathWorks Training Services · 100% complete · Nov 2026</figcaption>
       </figure>
       <figure class="fig cert">
         <button class="frame" type="button" data-file="food-handler-card.jpg"><img src="food-handler-card.jpg" alt="California Food Handlers Course certificate of training awarded to Andrew Cao, issued August 20, 2026"></button>
