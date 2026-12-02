@@ -389,6 +389,30 @@ section { border-top-color: transparent; }
   #p-a37 .p-figs figure:nth-child(1) { display: none !important; }
   .certs .frame:not(.empty) img { max-height: 0.95in !important; }
 }
+
+@media print {
+  #d-catia .frame:not(.empty) img { max-height: 2.05in !important; }
+  #c-aro4080 .frame:not(.empty) img { max-height: 1.45in !important; }
+  .certs .frame:not(.empty) img { max-height: 1.25in !important; }
+  #experience .job-list li, #experience p { font-size: 9pt; line-height: 1.5; }
+  .chip { font-size: 7.6pt !important; padding: 2px 7px !important; }
+  .chips { gap: 5px !important; }
+}
+
+@media print {
+  #d-catia { grid-template-columns: 1fr 1.35fr !important; }
+  #c-aro4080 { grid-template-columns: 1fr 1.1fr !important; }
+}
+
+.project.no-figs { grid-template-columns: 1fr; }
+.project.no-figs .p-text ul { max-width: 80ch; }
+
+@media print {
+  #p-evtol .frame:not(.empty) img, #p-cubesat .frame:not(.empty) img { max-height: 1.85in !important; }
+  #p-evtol .p-figs, #p-cubesat .p-figs { grid-template-columns: 1fr 1fr 1fr 1fr !important; }
+  #p-evtol, #p-cubesat { grid-template-columns: 1fr !important; }
+  #p-evtol .p-figs, #p-cubesat .p-figs { border-left: 0; border-top: 1px dashed var(--line); }
+}
 </style>
 </head>
 <body>
@@ -454,13 +478,13 @@ section { border-top-color: transparent; }
     <!-- PROJECT 1: FSAE -->
     <article class="project" id="p-fsae">
       <div class="p-text">
-        <div class="p-meta mono"><span>Cal Poly Pomona</span><span>Aug 2026 – Present</span></div>
+        <div class="p-meta mono"><span>Bronco Electric Motorsports · Cal Poly Pomona</span><span>Aug 2026 – Present</span></div>
         <h3>Bronco Formula SAE Electric (FSAE)</h3>
         <span class="role">Aerodynamics Design Captain</span>
         <ul>
           <li>Lead design of 4 aerodynamic subsystems (front, rear, and side wings, undertray) to maximize downforce; modeled the wings in SolidWorks and built the assemblies for CFD.</li>
-          <li>Ran ANSYS Fluent with Fluent Meshing on meshes of up to 18 million cells, increasing front-wing downforce 12.5% (80 to 90 N) and reducing drag 35.6% (12.3 to 7.9 N).</li>
-          <li>Created documentation for the team’s 2D airfoil and CFD procedures; presented aero package results and design trade-offs at the Preliminary Design Review (PDR).</li>
+          <li>Run ANSYS Fluent with Fluent Meshing on meshes of up to 18 million cells, increasing front-wing downforce 12.5% (80 to 90 N) and reducing drag 35.6% (12.3 to 7.9 N).</li>
+          <li>Created documentation for 2D airfoil and CFD procedures; presented aero results and design trade-offs at the Preliminary Design Review (PDR).</li>
         </ul>
         <div class="metrics">
           <span class="metric">Downforce +12.5%</span>
@@ -489,20 +513,20 @@ section { border-top-color: transparent; }
     <!-- PROJECT 2: eVTOL -->
     <article class="project" id="p-evtol">
       <div class="p-text">
-        <div class="p-meta mono"><span>Lockheed Martin and AFRL</span><span>Aug 2024 – Jun 2025</span></div>
+        <div class="p-meta mono"><span>Cal Poly Pomona DEP Team · Sponsored by Lockheed Martin and AFRL</span><span>Sep 2024 – May 2025</span></div>
         <h3>Maelstrom eVTOL</h3>
-        <span class="role">Propulsion and Aerodynamics Engineer</span>
+        <span class="role">Propulsion &amp; Aerodynamics Engineer</span>
         <ul>
-          <li>Ran 50+ OpenVSP/VSPAERO simulations of 1, 2, 4, and 6-propeller distributed electric propulsion configurations, analyzing lift, drag, pitching moment, thrust, and power.</li>
-          <li>Performed trade studies across 7 propeller positions and 0–90° tilt angles (5.3–9.3 lbf predicted thrust per propeller).</li>
-          <li>Supported preliminary sizing against requirements of under 55 lb MTOW, 8 lb payload, and 88 ft/s cruise, evaluating motor, battery, and aerodynamic performance.</li>
+          <li>Supported design of a tiltrotor delivery aircraft using distributed electric propulsion (DEP), sizing against requirements of under 55 lb MTOW, 8 lb payload, and 88 ft/s cruise.</li>
+          <li>Ran 50+ OpenVSP/VSPAERO simulations of 1, 2, 4, and 6-propeller configurations across 7 propeller positions and 0–90° tilt angles (5.3–9.3 lbf predicted thrust per propeller).</li>
+          <li>Downselected motors and batteries based on thrust, power, and weight constraints, and helped build and assemble the aircraft.</li>
         </ul>
         <div class="metrics">
           <span class="metric">50+ simulations</span>
           <span class="metric">7 positions × 0–90° tilt</span>
           <span class="metric">MTOW &lt; 55 lb</span>
         </div>
-        <div class="tools"><span>OpenVSP</span><span>VSPAERO</span><span>Trade studies</span></div>
+        <div class="tools"><span>OpenVSP</span><span>VSPAERO</span><span>Aerodynamics</span><span>Trade studies</span></div>
       </div>
       <div class="p-figs">
         <figure class="fig wide">
@@ -527,16 +551,19 @@ section { border-top-color: transparent; }
     <!-- PROJECT 3: CubeSat -->
     <article class="project" id="p-cubesat">
       <div class="p-text">
-        <div class="p-meta mono"><span>Cal Poly Pomona</span><span>Jan 2026 – Jun 2026</span></div>
+        <div class="p-meta mono"><span>Cal Poly Pomona · ARO 2311L</span><span>Jan 2026 – May 2026</span></div>
         <h3>Sun-Tracking CubeSat Prototype</h3>
-        <span class="role">Avionics and Controls Team Lead</span>
+        <span class="role">Avionics &amp; Controls Team Lead</span>
         <ul>
-          <li>Led avionics and controls for a 6-member team; designed the sensor mount and pitch/yaw arm in SolidWorks and assembled 4 LDR sensors, an Arduino Mega 2560, and servo/stepper motors.</li>
-          <li>Wrote MATLAB and Arduino code and Simulink control logic; verified 69° tracking elevation against trigonometry.</li>
+          <li>Led avionics and controls for a 6-member team; designed the sensor mount in SolidWorks, assembled the Arduino-based hardware, and wrote MATLAB and Arduino code, verifying 69° tracking elevation.</li>
+          <li>Developed MATLAB/Simulink control algorithms that process 4 LDR light sensors to autonomously drive servo and stepper motors for 2-axis sun tracking, with up to 360° lateral rotation.</li>
+          <li>Implemented differential sensor control logic with a ±0.244 V deadzone and 0.1° position increments to filter sensor noise and command pitch/yaw corrections.</li>
         </ul>
         <div class="metrics">
           <span class="metric">4 LDR sensors</span>
           <span class="metric">69° elevation verified</span>
+          <span class="metric">360° lateral rotation</span>
+          <span class="metric">±0.244 V deadzone</span>
         </div>
         <div class="tools"><span>SolidWorks</span><span>Arduino</span><span>MATLAB</span><span>Simulink</span></div>
       </div>
@@ -571,20 +598,19 @@ section { border-top-color: transparent; }
     <!-- PROJECT 4: A-37 -->
     <article class="project" id="p-a37">
       <div class="p-text">
-        <div class="p-meta mono"><span>Cal Poly Pomona · ARO 2011L</span><span>Jan 2026 – Jun 2026</span></div>
-        <h3>Systems Engineering Design and Wind/Water Tunnel Testing</h3>
-        <span class="role">Deputy, Systems Engineering · Deputy Team Lead</span>
+        <div class="p-meta mono"><span>Cal Poly Pomona · ARO 2011L</span><span>Jan 2026 – May 2026</span></div>
+        <h3>A-37 Design &amp; F-22 Wind/Water Tunnel Testing</h3>
+        <span class="role">Deputy Team Lead, Systems Engineering</span>
         <h4 class="phase"><span class="mono">PHASE 1</span>Cessna A-37 Dragonfly design cycle</h4>
         <ul>
           <li>Derived system-level and derived requirements from the mission timeline; applied functional analysis to down-select from three candidate architectures to a T-37 trainer conversion.</li>
-          <li>Built weighted trade matrices, risk analyses, and Simcenter simulations; presented the CoDR and PDR to the professor and an audience of 20+ students.</li>
+          <li>Built weighted trade matrices, risk cubes, and Simcenter simulations; presented the CoDR and PDR to the professor and 20+ students.</li>
         </ul>
         <h4 class="phase"><span class="mono">PHASE 2</span>F-22 wind and water tunnel testing</h4>
         <ul>
-          <li>Tested a 2.5%-scale F-22 model on a sting balance in the Cal Poly Pomona low-speed wind tunnel from −8° to 36° angle of attack and −8° to 12° yaw at three Reynolds numbers (2.2–3.9 × 10⁵).</li>
-          <li>Tested a 0.94%-scale F-22 model in the water tunnel with dye injection from 0° to 40° angle of attack at 1, 2.5, and 5 in/s.</li>
-          <li>Reduced force and moment data to lift, drag, pitching moment, side force, and yaw moment coefficients; found C<sub>L,max</sub> ≈ 1.25 and a negative C<sub>M</sub> indicating static stability.</li>
-          <li>Correlated tuft and dye visualization with the force data: chine vortices kept producing lift to ~35° AoA, past wing stall near 16°.</li>
+          <li>Tested a 2.5%-scale F-22 model on a strain-gauge sting balance in the Cal Poly Pomona low-speed wind tunnel from −8° to 36° AoA and −8° to 12° yaw at three Reynolds numbers (2.2–3.9 × 10⁵), using tufts for flow visualization.</li>
+          <li>Tested a 0.94%-scale F-22 model in the water tunnel with dye injection from 0° to 40° AoA at 1, 2.5, and 5 in/s.</li>
+          <li>Found C<sub>L,max</sub> ≈ 1.25 and a negative C<sub>M</sub> indicating static stability; tufts and dye showed chine vortices producing lift up to ~35° AoA, well past wing stall near 16°.</li>
           <li>Authored the report's theory section on Reynolds number scaling, force and moment reduction, and performance coefficients.</li>
         </ul>
         <div class="metrics">
@@ -640,14 +666,13 @@ section { border-top-color: transparent; }
     <!-- COURSE: ARO 4080 -->
     <article class="project" id="c-aro4080">
       <div class="p-text">
-        <div class="p-meta mono"><span>Cal Poly Pomona</span><span>Fall 2026</span></div>
-        <h3>ARO 4080: Finite Element Analysis</h3>
+        <div class="p-meta mono"><span>Cal Poly Pomona</span><span>Aug 2026 – Present</span></div>
+        <h3>Finite Element Analysis of Structures (ARO 4080)</h3>
         <span class="role">Hand analysis + Simcenter Femap/Nastran</span>
         <ul>
-          <li>Derived and assembled stiffness matrices by hand for spring, 2D and 3D truss, beam, plane frame and grid elements, including symmetry and inclined supports.</li>
-          <li>Built Nastran models with CROD, CONROD, CBAR, CBEAM, CQUAD4 and CSHEAR elements in Femap.</li>
-          <li>Ran linear static, thermal, normal modes, buckling, nonlinear gap and material nonlinear analyses.</li>
-          <li>Documented every model in an FEM report with its bulk data (BDF) and f06 output, checked against hand solutions.</li>
+          <li>Hand-derived stiffness matrices for multiple element types and built Nastran models in Simcenter Femap using CROD, CONROD, CBAR, CBEAM, CQUAD4, and CSHEAR elements.</li>
+          <li>Ran static, thermal, modal, buckling, and nonlinear analyses, documenting results from Nastran BDF and f06 outputs.</li>
+          <li>Analyzed a circular plate (first mode at 70.05 Hz), CQUAD4 plate buckling (eigenvalue 66,056.8), and a beam truss under three 5,000 lb loads.</li>
         </ul>
         <div class="metrics">
           <span class="metric">6 Nastran element types</span>
@@ -720,7 +745,7 @@ section { border-top-color: transparent; }
             <img class="logo" src="logo-starbucks.png" alt="Starbucks logo" width="48" height="48">
             <div>
               <h3>Barista</h3>
-              <span class="org">Starbucks Corporation</span>
+              <span class="org">Starbucks · Part-time</span>
             </div>
           </div>
           <ul class="job-list">
@@ -736,12 +761,12 @@ section { border-top-color: transparent; }
         <div class="job-head">
           <img class="logo" src="logo-xmy.png" alt="XMY Auto Parts logo" width="48" height="48">
           <div>
-            <h3>Data and Cataloging Assistant</h3>
-            <span class="org">XMY Autoparts</span>
+            <h3>Data &amp; Cataloging Assistant</h3>
+            <span class="org">XMY Auto Parts · Part-time</span>
           </div>
         </div>
         <ul class="job-list">
-            <li>Resolved approximately 10,000 vehicle application overlap errors by generating overlap reports and tracing each to its root cause using OEM part numbers and Excel XLOOKUP in JNP PartCat, Nexcat, and Centric Parts.</li>
+            <li>Resolved ~10,000 vehicle application overlap errors by tracing root causes with OEM part numbers and XLOOKUP.</li>
             <li>Maintained OEM interchange mappings with NAPA, AutoZone, and Centric and co-wrote standard operating procedures.</li>
           </ul>
       </div>
