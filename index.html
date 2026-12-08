@@ -413,6 +413,160 @@ section { border-top-color: transparent; }
   #p-evtol, #p-cubesat { grid-template-columns: 1fr !important; }
   #p-evtol .p-figs, #p-cubesat .p-figs { border-left: 0; border-top: 1px dashed var(--line); }
 }
+
+/* ===== Project case studies (STAR, expandable) ===== */
+.case-tools { display: flex; justify-content: flex-end; margin: -12px 0 14px; }
+.expand-all { font: 600 0.85rem var(--font-body); color: var(--accent); background: none; border: 0; cursor: pointer; padding: 6px 2px; }
+.expand-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.case { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 22px; overflow: hidden; position: relative; scroll-margin-top: 20px; transition: box-shadow .3s; }
+.case::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: scaleY(.35); transform-origin: top; transition: transform .5s cubic-bezier(.2,.8,.2,1); z-index: 1; }
+.case.open::before, .case:hover::before { transform: scaleY(1); }
+.case:hover { box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
+.case-head { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); cursor: pointer; }
+.case-cover { position: relative; overflow: hidden; background: #0b1424; min-height: 240px; }
+.case-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.case:hover .case-cover img { transform: scale(1.05); }
+.case-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, color-mix(in srgb, var(--surface) 35%, transparent)); }
+.case-n { position: absolute; top: 12px; left: 14px; z-index: 1; color: #fff; background: rgba(8,14,26,.6); padding: 2px 9px; border-radius: 999px; font-size: .72rem; }
+.case-info { padding: 22px 24px; display: grid; gap: 10px; align-content: start; }
+.case-info h3 { font-size: 1.4rem; }
+.case-info .role { color: var(--accent); font-weight: 600; }
+.hook { margin: 2px 0 0; font-size: 1.05rem; line-height: 1.55; max-width: 52ch; }
+.case-toggle { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 .88rem var(--font-body); color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 8px 16px 8px 18px; cursor: pointer; transition: filter .2s, transform .2s; }
+.case-toggle:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.case-toggle svg { width: 16px; height: 16px; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.case.open .case-toggle svg { transform: rotate(180deg); }
+.case-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.2,.8,.2,1); }
+.case.open .case-body { grid-template-rows: 1fr; }
+.case-inner { overflow: hidden; min-height: 0; }
+.case-pad { padding: 4px 24px 26px; border-top: 1px dashed var(--line); display: grid; gap: 18px; }
+.case-pad > * { opacity: 0; transform: translateY(-10px); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+.case.open .case-pad > * { opacity: 1; transform: none; }
+.case.open .case-pad > *:nth-child(2) { transition-delay: .1s; }
+.case.open .case-pad > *:nth-child(3) { transition-delay: .16s; }
+.case.open .case-pad > *:nth-child(4) { transition-delay: .22s; }
+.star { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 26px; counter-reset: s; }
+.star-step { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+.star-k { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font: 800 1.05rem var(--font-display); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.star-step b { font-family: var(--font-display); font-size: .98rem; }
+.star-step p { margin: 3px 0 0; color: var(--muted); line-height: 1.6; }
+.team-note { display: grid; gap: 4px; padding: 14px 16px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border-left: 3px solid var(--accent); }
+.team-note .mono { color: var(--accent); font-size: .7rem; letter-spacing: .1em; }
+.team-note p { margin: 0; line-height: 1.6; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.gallery .fig.wide { grid-column: span 3; }
+@media (max-width: 820px) {
+  .case-head { grid-template-columns: 1fr; }
+  .case-cover { min-height: 0; aspect-ratio: 16 / 9; }
+  .case-cover::after { display: none; }
+  .star { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery .fig.wide { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) { .case-body, .case-pad > *, .case-cover img, .case::before, .case-toggle svg { transition: none; } }
+
+.case-cover.contain { background: #fff; }
+.case-cover.contain img { object-fit: contain; padding: 14px; }
+.case-cover.contain::after { display: none; }
+
+/* Print: every story open, compact */
+@media print {
+  .expand-all, .case-tools, .case-toggle { display: none !important; }
+  .case { box-shadow: none; border: 1px solid var(--line); margin-bottom: 10px; break-inside: avoid; page-break-inside: avoid; }
+  .case::before { transform: none; }
+  .case-body { grid-template-rows: 1fr !important; }
+  .case-pad > * { opacity: 1 !important; transform: none !important; }
+  .case-head { grid-template-columns: 0.75fr 1.25fr; }
+  .case-cover { min-height: 1.7in; }
+  .case-info { padding: 10px 14px; gap: 5px; }
+  .case-info h3 { font-size: 12pt; }
+  .hook { font-size: 9pt; }
+  .case-pad { padding: 4px 14px 12px; gap: 8px; }
+  .star { gap: 6px 16px; margin-top: 8px; }
+  .star-step { grid-template-columns: 22px 1fr; gap: 8px; }
+  .star-k { width: 22px; height: 22px; font-size: 9pt; border-radius: 6px; }
+  .star-step b { font-size: 8.6pt; }
+  .star-step p { line-height: 1.4; }
+  .team-note { padding: 7px 10px; }
+  .team-note p { line-height: 1.4; }
+  .gallery { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .gallery .fig.wide { grid-column: auto; }
+  .gallery .fig:nth-child(n+4) { display: none; }
+  .gallery .frame:not(.empty) img { max-height: 1.25in; object-fit: contain; }
+  #p-a37 .gallery .fig { display: none; }
+  #p-a37 .gallery .fig:nth-child(5), #p-a37 .gallery .fig:nth-child(7) { display: grid; grid-column: span 3; }
+  #p-a37 .gallery .fig:nth-child(5) img, #p-a37 .gallery .fig:nth-child(7) img { max-height: 1.6in; }
+}
+
+@media print {
+  .sheet { display: flex; flex-direction: column; }
+  .sheet > * { order: 5; }
+  .sheet > header.hero { order: 1; }
+  .sheet > #skills { order: 2; }
+  .case-cover { display: none; }
+  .case-head { grid-template-columns: 1fr; }
+  .case-info { padding: 8px 14px 4px; }
+  .star-step p, .team-note p { font-size: 8pt; line-height: 1.35; }
+  .gallery .frame:not(.empty) img { max-height: 1.05in; }
+  #p-a37 .gallery .fig:nth-child(5) img, #p-a37 .gallery .fig:nth-child(7) img { max-height: 1.2in; }
+  #p-a37 .gallery .fig:nth-child(5), #p-a37 .gallery .fig:nth-child(7) { grid-column: span 1; }
+  #p-a37 .gallery { grid-template-columns: 1fr 1fr; }
+}
+
+@media print {
+  .gallery .frame:not(.empty) img { max-height: 2.35in !important; }
+  .gallery { grid-template-columns: 1fr 1fr !important; }
+  .gallery .fig:nth-child(n+3) { display: none !important; }
+  .gallery .fig:nth-child(-n+2) { display: grid; }
+  #p-a37 .gallery .fig { display: none !important; }
+  #p-a37 .gallery .fig:nth-child(5), #p-a37 .gallery .fig:nth-child(7) { display: grid !important; grid-column: 1 / -1 !important; }
+  #p-a37 .gallery .fig:nth-child(5) img, #p-a37 .gallery .fig:nth-child(7) img { max-height: 1.55in !important; }
+  .star-step p, .team-note p, .hook { font-size: 9pt !important; line-height: 1.5 !important; }
+  .star { gap: 10px 18px; }
+}
+
+@media print {
+  #p-evtol .gallery .fig:nth-child(-n+4), #p-cubesat .gallery .fig:nth-child(-n+4) { display: grid !important; grid-column: auto !important; }
+  #p-evtol .gallery .frame:not(.empty) img, #p-cubesat .gallery .frame:not(.empty) img { max-height: 1.75in !important; }
+}
+
+/* Story text + uniform gallery */
+.story { display: grid; gap: 12px; margin-top: 18px; max-width: 78ch; }
+.story p { margin: 0; line-height: 1.7; color: var(--ink); }
+.story p:first-child { color: var(--muted); }
+.story .outcome { padding-left: 14px; border-left: 3px solid var(--accent); font-weight: 500; }
+.case .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; align-items: start; }
+.case .gallery .fig { margin: 0; }
+.case .gallery .g-tile .frame { aspect-ratio: 4 / 3 !important; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.case .gallery .g-tile .frame img { width: 100%; height: 100% !important; max-height: none; object-fit: contain; padding: 6px; }
+.case .gallery .g-tile.photo .frame img { object-fit: cover; padding: 0; }
+.case .gallery .g-strip { grid-column: 1 / -1; }
+.case .gallery .g-strip .frame { aspect-ratio: auto !important; background: #fff; border: 1px solid var(--line); border-radius: 10px; display: flex; justify-content: center; }
+.case .gallery .g-strip .frame img { width: 100%; height: auto !important; max-height: 340px; object-fit: contain; }
+@media (max-width: 820px) { .case .gallery { grid-template-columns: 1fr 1fr; } }
+@media print {
+  .story { gap: 5px; margin-top: 8px; max-width: none; }
+  .story p { font-size: 8.8pt; line-height: 1.45; }
+  .case .gallery { grid-template-columns: repeat(4, 1fr) !important; gap: 8px; }
+  .case .gallery .fig { display: grid !important; grid-column: auto !important; }
+  .case .gallery .g-strip { grid-column: 1 / -1 !important; }
+  .case .gallery .g-strip .frame img { max-height: 1.55in !important; }
+  .case .gallery .g-tile .frame img { max-height: none !important; }
+  #p-a37 .gallery .fig:nth-child(-n+3) { display: none !important; }
+  #p-a37 .gallery .fig:nth-child(5) { display: none !important; }
+}
+
+@media print {
+  #p-evtol .gallery { grid-template-columns: repeat(3, 1fr) !important; }
+  #p-evtol .gallery .g-strip .frame img { max-height: 2.1in !important; }
+  #p-cubesat .gallery { grid-template-columns: repeat(4, 1fr) !important; }
+  #p-cubesat .gallery .g-tile .frame { aspect-ratio: 3 / 4 !important; }
+  #p-cubesat .gallery .fig:nth-child(6) { display: none !important; }
+}
+
+.case-cover.light { background: #d9d9d9; }
+.case-cover.light::after { display: none; }
+#p-cubesat .case-cover img { object-position: center 40%; }
 </style>
 </head>
 <body>
@@ -459,7 +613,7 @@ section { border-top-color: transparent; }
     <div class="links">
       <a class="btn primary" href="#projects">See the work</a>
       <a class="btn" href="https://www.linkedin.com/in/andrew-cao-/">LinkedIn</a>
-      <a class="btn" href="Andrew_Cao_Resume_2026.5.pdf">Résumé (PDF)</a>
+      <a class="btn" href="Andrew_Cao_Resume_2027.1.pdf">Résumé (PDF)</a>
       <a class="btn" href="Andrew_Cao_Portfolio_2026.pdf">Portfolio (PDF)</a>
     </div>
     <div class="reel" role="list" aria-label="Project previews">
@@ -474,184 +628,86 @@ section { border-top-color: transparent; }
 
   <section id="projects">
     <div class="sec-head"><span class="mono">01</span><h2>Projects</h2></div>
+    <div class="case-tools"><button type="button" class="expand-all" id="expandAll">Expand all stories</button></div>
 
-    <!-- PROJECT 1: FSAE -->
-    <article class="project" id="p-fsae">
-      <div class="p-text">
-        <div class="p-meta mono"><span>Bronco Electric Motorsports · Cal Poly Pomona</span><span>Aug 2026 – Present</span></div>
-        <h3>Bronco Formula SAE Electric (FSAE)</h3>
-        <span class="role">Aerodynamics Design Captain</span>
-        <ul>
-          <li>Lead design of 4 aerodynamic subsystems (front, rear, and side wings, undertray) to maximize downforce; modeled the wings in SolidWorks and built the assemblies for CFD.</li>
-          <li>Run ANSYS Fluent with Fluent Meshing on meshes of up to 18 million cells, increasing front-wing downforce 12.5% (80 to 90 N) and reducing drag 35.6% (12.3 to 7.9 N).</li>
-          <li>Created documentation for 2D airfoil and CFD procedures; presented aero results and design trade-offs at the Preliminary Design Review (PDR).</li>
-        </ul>
-        <div class="metrics">
-          <span class="metric">Downforce +12.5%</span>
-          <span class="metric">Drag −35.6%</span>
-          <span class="metric">Drag 12.3 → 7.9 N</span>
-          <span class="metric">18M-cell mesh</span>
+    <article class="case" id="p-fsae">
+      <div class="case-head">
+        <div class="case-cover light"><img src="fsae-full-car.png" alt="" loading="lazy"><span class="case-n mono">01</span></div>
+        <div class="case-info">
+          <div class="p-meta mono"><span>Bronco Electric Motorsports · Cal Poly Pomona</span><span>Aug 2026 – Present</span></div>
+          <h3>Bronco Formula SAE Electric (FSAE)</h3>
+          <span class="role">Aerodynamics Design Captain</span>
+          <p class="hook">Led the aero package on our electric race car, raising front-wing downforce 12.5% while cutting drag 35.6%.</p>
+          <div class="metrics"><span class="metric">Downforce +12.5%</span><span class="metric">Drag −35.6%</span><span class="metric">18M-cell meshes</span><span class="metric">Presented at PDR</span></div>
+          <button type="button" class="case-toggle" aria-expanded="false" aria-controls="p-fsae-body"><span class="t-label">Read the story</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="tools"><span>SolidWorks</span><span>ANSYS Fluent</span><span>Fluent Meshing</span></div>
       </div>
-      <div class="p-figs">
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="fsae-front-wing-cp-contour.png"><img src="fsae-front-wing-cp-contour.png" alt="Pressure coefficient contour around the three-element front wing, showing strong suction under the main element"></button>
-          <figcaption><b>FIG 1.1</b>Pressure coefficient contour, 3-element front wing (ANSYS Fluent)</figcaption>
-        </figure>
-        <figure class="fig">
-          <button class="frame" type="button" data-file="fsae-mesh-enclosures.png"><img src="fsae-mesh-enclosures.png" alt="FSAE car with colored refinement enclosures around the front wing, sidepods, rear wing and floor"></button>
-          <figcaption><b>FIG 1.2</b>Mesh refinement enclosures set up for Fluent Meshing</figcaption>
-        </figure>
-        <figure class="fig">
-          <button class="frame" type="button" data-file="fsae-full-car.png"><img src="fsae-full-car.png" alt="Full FSAE Electric car CAD with front wing, side wings, undertray and rear wing"></button>
-          <figcaption><b>FIG 1.3</b>Full-car aero assembly, SolidWorks</figcaption>
-        </figure>
-      </div>
+      <div class="case-body" id="p-fsae-body"><div class="case-inner"><div class="case-pad">
+        <div class="story"><p>Our Formula SAE Electric car needed a full aerodynamics package for the season: front, rear and side wings plus an undertray, designed, simulated and ready for the Preliminary Design Review. As Aerodynamics Design Captain, I owned the design of all four subsystems and had to keep the CAD and CFD work moving together on the review schedule.</p><p>I modeled the wings in SolidWorks and assembled them for CFD, then generated full-car meshes of up to 18 million cells in ANSYS Fluent Meshing to simulate cornering and yaw, pitch and roll conditions across speeds and accelerations. I post-processed velocity and pressure contours and streamlines to find where the flow separated, and fed those findings back into the wing geometry.</p><p class="outcome">The front wing gained 12.5% downforce (80 → 90 N) while its drag fell 35.6% (12.3 → 7.9 N). On Nov 14 I presented the aero results and design trade-offs at the PDR, my first time presenting to an audience that large.</p></div>
+        <div class="team-note"><span class="mono">WORKING AS A TEAM</span><p>Coordinating the CAD and CFD groups meant everyone needed the same way to hand off geometry and set up cases, so I wrote the team’s 2D airfoil and CFD procedures. Our team lead coached me through preparing for the PDR, and the aero members built the subsystems alongside me.</p></div>
+        <div class="tools"><span>SolidWorks</span><span>ANSYS Fluent</span><span>Fluent Meshing</span><span>CFD post-processing</span></div>
+        <div class="gallery"><figure class="fig g-strip" style="--ar:2.72"><button class="frame" type="button" data-file="fsae-front-wing-cp-contour.png"><img src="fsae-front-wing-cp-contour.png" alt="Pressure coefficient contour around the three-element front wing, showing strong suction under the main element" loading="lazy"></button><figcaption><b>FIG 1.1</b>Pressure coefficient contour, 3-element front wing (ANSYS Fluent)</figcaption></figure><figure class="fig g-tile" style="--ar:1.6"><button class="frame" type="button" data-file="fsae-mesh-enclosures.png"><img src="fsae-mesh-enclosures.png" alt="FSAE car with colored refinement enclosures around the front wing, sidepods, rear wing and floor" loading="lazy"></button><figcaption><b>FIG 1.2</b>Mesh refinement enclosures set up for Fluent Meshing</figcaption></figure><figure class="fig g-tile" style="--ar:1.33"><button class="frame" type="button" data-file="fsae-full-car.png"><img src="fsae-full-car.png" alt="Full FSAE Electric car CAD with front wing, side wings, undertray and rear wing" loading="lazy"></button><figcaption><b>FIG 1.3</b>Full-car aero assembly, SolidWorks</figcaption></figure></div>
+      </div></div></div>
     </article>
 
-    <!-- PROJECT 2: eVTOL -->
-    <article class="project" id="p-evtol">
-      <div class="p-text">
-        <div class="p-meta mono"><span>Cal Poly Pomona DEP Team · Sponsored by Lockheed Martin and AFRL</span><span>Sep 2024 – May 2025</span></div>
-        <h3>Maelstrom eVTOL</h3>
-        <span class="role">Propulsion &amp; Aerodynamics Engineer</span>
-        <ul>
-          <li>Supported design of a tiltrotor delivery aircraft using distributed electric propulsion (DEP), sizing against requirements of under 55 lb MTOW, 8 lb payload, and 88 ft/s cruise.</li>
-          <li>Ran 50+ OpenVSP/VSPAERO simulations of 1, 2, 4, and 6-propeller configurations across 7 propeller positions and 0–90° tilt angles (5.3–9.3 lbf predicted thrust per propeller).</li>
-          <li>Downselected motors and batteries based on thrust, power, and weight constraints, and helped build and assemble the aircraft.</li>
-        </ul>
-        <div class="metrics">
-          <span class="metric">50+ simulations</span>
-          <span class="metric">7 positions × 0–90° tilt</span>
-          <span class="metric">MTOW &lt; 55 lb</span>
+    <article class="case" id="p-evtol">
+      <div class="case-head">
+        <div class="case-cover contain"><img src="evtol-4-prop-config.png" alt="" loading="lazy"><span class="case-n mono">02</span></div>
+        <div class="case-info">
+          <div class="p-meta mono"><span>Cal Poly Pomona DEP Team · Sponsored by Lockheed Martin and AFRL</span><span>Aug 2024 – Jun 2025</span></div>
+          <h3>Maelstrom eVTOL</h3>
+          <span class="role">Propulsion & Aerodynamics Engineer</span>
+          <p class="hook">Ran 50+ simulations to decide how many propellers a tiltrotor delivery aircraft needs, where they go and how far they tilt.</p>
+          <div class="metrics"><span class="metric">50+ simulations</span><span class="metric">7 positions × 0–90° tilt</span><span class="metric">5.3–9.3 lbf / prop</span><span class="metric">MTOW < 55 lb</span></div>
+          <button type="button" class="case-toggle" aria-expanded="false" aria-controls="p-evtol-body"><span class="t-label">Read the story</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="tools"><span>OpenVSP</span><span>VSPAERO</span><span>Aerodynamics</span><span>Trade studies</span></div>
       </div>
-      <div class="p-figs">
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="evtol-thrust-vs-tilt.png"><img src="evtol-thrust-vs-tilt.png" alt="Propeller wake Delta-Cp plot beside a chart of thrust rising from about 5.3 to 9.3 lb as tilt goes from 0 to 90 degrees, for seven propeller x-locations"></button>
-          <figcaption><b>FIG 2.1</b>Propeller wake (ΔCp) and thrust vs. tilt angle, 0°–90°, at 7 x-locations from 0 to 3 radii</figcaption>
-        </figure>
-        <figure class="fig">
-          <button class="frame" type="button" data-file="evtol-4-prop-config.png"><img src="evtol-4-prop-config.png" alt="OpenVSP isometric and front views of a wing with four distributed propellers"></button>
-          <figcaption><b>FIG 2.2</b>4-propeller distributed configuration, OpenVSP (iso and front views)</figcaption>
-        </figure>
-        <figure class="fig">
-          <button class="frame" type="button" data-file="evtol-vspaero-tilted-prop.png"><img src="evtol-vspaero-tilted-prop.png" alt="VSPAERO wireframe of a wing with a tilted propeller disk"></button>
-          <figcaption><b>FIG 2.3</b>VSPAERO model, wing with tilted propeller</figcaption>
-        </figure>
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="evtol-unsteady-thrust.png"><img src="evtol-unsteady-thrust.png" alt="VSPAERO unsteady results showing propeller thrust over time settling between about 7 and 10"></button>
-          <figcaption><b>FIG 2.4</b>Unsteady VSPAERO thrust history for a single rotor</figcaption>
-        </figure>
-      </div>
+      <div class="case-body" id="p-evtol-body"><div class="case-inner"><div class="case-pad">
+        <div class="story"><p>Our team, sponsored by Lockheed Martin and AFRL, was designing a tiltrotor delivery aircraft with distributed electric propulsion: under 55 lb maximum takeoff weight, an 8 lb payload and 88 ft/s cruise. On propulsion and aerodynamics, my job was to work out the propeller layout: how many propellers, where to place them and how far to tilt them.</p><p>I ran 50+ OpenVSP/VSPAERO simulations of 1-, 2-, 4- and 6-propeller layouts across 7 positions and 0–90° tilt angles, comparing lift, drag, pitching moment, thrust and power. I then evaluated motors and batteries against the thrust, power and weight limits.</p><p class="outcome">The study predicted 5.3–9.3 lbf of thrust per propeller depending on position and tilt, which guided the propulsion layout and the motor and battery downselect. I also helped build and assemble the aircraft.</p></div>
+        <div class="team-note"><span class="mono">WORKING AS A TEAM</span><p>With several subteams sizing the aircraft at once, my results had to be clear enough for the rest of the team to choose motors and batteries and lay out the airframe around them.</p></div>
+        <div class="tools"><span>OpenVSP</span><span>VSPAERO</span><span>Trade studies</span><span>Motor and battery sizing</span></div>
+        <div class="gallery"><figure class="fig g-strip" style="--ar:2.87"><button class="frame" type="button" data-file="evtol-thrust-vs-tilt.png"><img src="evtol-thrust-vs-tilt.png" alt="Propeller wake Delta-Cp plot beside a chart of thrust rising from about 5.3 to 9.3 lb as tilt goes from 0 to 90 degrees, for seven propeller x-locations" loading="lazy"></button><figcaption><b>FIG 2.1</b>Propeller wake (ΔCp) and thrust vs. tilt angle, 0°–90°, at 7 x-locations from 0 to 3 radii</figcaption></figure><figure class="fig g-tile" style="--ar:0.99"><button class="frame" type="button" data-file="evtol-4-prop-config.png"><img src="evtol-4-prop-config.png" alt="OpenVSP isometric and front views of a wing with four distributed propellers" loading="lazy"></button><figcaption><b>FIG 2.2</b>4-propeller distributed configuration, OpenVSP (iso and front views)</figcaption></figure><figure class="fig g-tile" style="--ar:1.08"><button class="frame" type="button" data-file="evtol-vspaero-tilted-prop.png"><img src="evtol-vspaero-tilted-prop.png" alt="VSPAERO wireframe of a wing with a tilted propeller disk" loading="lazy"></button><figcaption><b>FIG 2.3</b>VSPAERO model, wing with tilted propeller</figcaption></figure><figure class="fig g-tile" style="--ar:1.32"><button class="frame" type="button" data-file="evtol-unsteady-thrust.png"><img src="evtol-unsteady-thrust.png" alt="VSPAERO unsteady results showing propeller thrust over time settling between about 7 and 10" loading="lazy"></button><figcaption><b>FIG 2.4</b>Unsteady VSPAERO thrust history for a single rotor</figcaption></figure></div>
+      </div></div></div>
     </article>
 
-    <!-- PROJECT 3: CubeSat -->
-    <article class="project" id="p-cubesat">
-      <div class="p-text">
-        <div class="p-meta mono"><span>Cal Poly Pomona · ARO 2311L</span><span>Jan 2026 – May 2026</span></div>
-        <h3>Sun-Tracking CubeSat Prototype</h3>
-        <span class="role">Avionics &amp; Controls Team Lead</span>
-        <ul>
-          <li>Led avionics and controls for a 6-member team; designed the sensor mount in SolidWorks, assembled the Arduino-based hardware, and wrote MATLAB and Arduino code, verifying 69° tracking elevation.</li>
-          <li>Developed MATLAB/Simulink control algorithms that process 4 LDR light sensors to autonomously drive servo and stepper motors for 2-axis sun tracking, with up to 360° lateral rotation.</li>
-          <li>Implemented differential sensor control logic with a ±0.244 V deadzone and 0.1° position increments to filter sensor noise and command pitch/yaw corrections.</li>
-        </ul>
-        <div class="metrics">
-          <span class="metric">4 LDR sensors</span>
-          <span class="metric">69° elevation verified</span>
-          <span class="metric">360° lateral rotation</span>
-          <span class="metric">±0.244 V deadzone</span>
+    <article class="case" id="p-cubesat">
+      <div class="case-head">
+        <div class="case-cover"><img src="cubesat-tracker-cover.jpg" alt="" loading="lazy"><span class="case-n mono">03</span></div>
+        <div class="case-info">
+          <div class="p-meta mono"><span>Cal Poly Pomona · ARO 2311L</span><span>Jan 2026 – Jun 2026</span></div>
+          <h3>Sun-Tracking CubeSat Prototype</h3>
+          <span class="role">Avionics & Controls Team Lead</span>
+          <p class="hook">Led a 6-person team that built a two-axis sun tracker, verifying 69° tracking against our hand calculation.</p>
+          <div class="metrics"><span class="metric">6-person team</span><span class="metric">4 LDR sensors</span><span class="metric">69° elevation verified</span><span class="metric">360° lateral rotation</span></div>
+          <button type="button" class="case-toggle" aria-expanded="false" aria-controls="p-cubesat-body"><span class="t-label">Read the story</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="tools"><span>SolidWorks</span><span>Arduino</span><span>MATLAB</span><span>Simulink</span></div>
       </div>
-      <div class="p-figs">
-        <figure class="fig">
-          <button class="frame" type="button" data-file="cubesat-full-system.jpg"><img src="cubesat-full-system.jpg" alt="Finished sun tracker on a compass-marked base beside its control box with LCD, button, potentiometers and status LEDs"></button>
-          <figcaption><b>FIG 3.1</b>Finished system: tracker and control box with LCD and status LEDs</figcaption>
-        </figure>
-        <figure class="fig">
-          <button class="frame" type="button" data-file="cubesat-tracker-closeup.jpg"><img src="cubesat-tracker-closeup.jpg" alt="Close-up of the 3D-printed tracker with solar panels, cross-shaped LDR shade and micro servo"></button>
-          <figcaption><b>FIG 3.2</b>3D-printed sensor mount and pitch/yaw arm with LDRs and servo</figcaption>
-        </figure>
-        <figure class="fig">
-          <button class="frame" type="button" data-file="cubesat-flashlight-test.jpg"><img src="cubesat-flashlight-test.jpg" alt="Tracking test with a phone flashlight held above the tracker, which points toward the light"></button>
-          <figcaption><b>FIG 3.3</b>Tracking test: panels follow a moving light source</figcaption>
-        </figure>
-        <figure class="fig">
-          <button class="frame" type="button" data-file="cubesat-wiring.jpg"><img src="cubesat-wiring.jpg" alt="Inside the control box: Arduino Mega 2560, breadboard, LCD and perfboard wiring"></button>
-          <figcaption><b>FIG 3.4</b>Avionics integration: Arduino Mega 2560, LCD and perfboard wiring</figcaption>
-        </figure>
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="cubesat-simulink-yaw-stepper.png"><img src="cubesat-simulink-yaw-stepper.png" alt="Simulink model comparing LDR readings and driving a stepper motor through four digital outputs"></button>
-          <figcaption><b>FIG 3.5</b>Simulink yaw control: LDR difference drives the stepper motor</figcaption>
-        </figure>
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="cubesat-simulink-pitch-servo.png"><img src="cubesat-simulink-pitch-servo.png" alt="Simulink model comparing LDR readings with an integrator to command the pitch servo"></button>
-          <figcaption><b>FIG 3.6</b>Simulink pitch control: LDR error integrated to command the servo</figcaption>
-        </figure>
-      </div>
+      <div class="case-body" id="p-cubesat-body"><div class="case-inner"><div class="case-pad">
+        <div class="story"><p>In ARO 2311L, our 6-member team had to build a CubeSat prototype that could find the sun and follow it on two axes. As Avionics and Controls Team Lead, I was responsible for translating the requirements into hardware and software that worked together.</p><p>I designed the sensor mount and pitch/yaw arm in SolidWorks to package 4 LDR light sensors, an Arduino Mega 2560 and the servo and stepper motors. I wrote MATLAB/Simulink control logic that compares the sensor readings with a ±0.244 V deadzone and 0.1° steps so sensor noise doesn’t make the panels jitter, and integrated the electronics with Arduino (C/C++) code.</p><p class="outcome">The tracker followed a moving light source with up to 360° of lateral rotation, and its measured 69° elevation matched our trigonometric prediction.</p></div>
+        <div class="team-note"><span class="mono">WORKING AS A TEAM</span><p>Leading six people meant splitting the build so the mechanical, wiring and code work could move in parallel, then bringing everything together for integration and testing.</p></div>
+        <div class="tools"><span>SolidWorks</span><span>Arduino (C/C++)</span><span>MATLAB</span><span>Simulink</span></div>
+        <div class="gallery"><figure class="fig g-tile photo" style="--ar:0.75"><button class="frame" type="button" data-file="cubesat-full-system.jpg"><img src="cubesat-full-system.jpg" alt="Finished sun tracker on a compass-marked base beside its control box with LCD, button, potentiometers and status LEDs" loading="lazy"></button><figcaption><b>FIG 3.1</b>Finished system: tracker and control box with LCD and status LEDs</figcaption></figure><figure class="fig g-tile photo" style="--ar:0.75"><button class="frame" type="button" data-file="cubesat-tracker-closeup.jpg"><img src="cubesat-tracker-closeup.jpg" alt="Close-up of the 3D-printed tracker with solar panels, cross-shaped LDR shade and micro servo" loading="lazy"></button><figcaption><b>FIG 3.2</b>3D-printed sensor mount and pitch/yaw arm with LDRs and servo</figcaption></figure><figure class="fig g-tile photo" style="--ar:0.75"><button class="frame" type="button" data-file="cubesat-flashlight-test.jpg"><img src="cubesat-flashlight-test.jpg" alt="Tracking test with a phone flashlight held above the tracker, which points toward the light" loading="lazy"></button><figcaption><b>FIG 3.3</b>Tracking test: panels follow a moving light source</figcaption></figure><figure class="fig g-tile photo" style="--ar:1.33"><button class="frame" type="button" data-file="cubesat-wiring.jpg"><img src="cubesat-wiring.jpg" alt="Inside the control box: Arduino Mega 2560, breadboard, LCD and perfboard wiring" loading="lazy"></button><figcaption><b>FIG 3.4</b>Avionics integration: Arduino Mega 2560, LCD and perfboard wiring</figcaption></figure><figure class="fig g-strip" style="--ar:2.0"><button class="frame" type="button" data-file="cubesat-simulink-yaw-stepper.png"><img src="cubesat-simulink-yaw-stepper.png" alt="Simulink model comparing LDR readings and driving a stepper motor through four digital outputs" loading="lazy"></button><figcaption><b>FIG 3.5</b>Simulink yaw control: LDR difference drives the stepper motor</figcaption></figure><figure class="fig g-strip" style="--ar:2.93"><button class="frame" type="button" data-file="cubesat-simulink-pitch-servo.png"><img src="cubesat-simulink-pitch-servo.png" alt="Simulink model comparing LDR readings with an integrator to command the pitch servo" loading="lazy"></button><figcaption><b>FIG 3.6</b>Simulink pitch control: LDR error integrated to command the servo</figcaption></figure></div>
+      </div></div></div>
     </article>
 
-    <!-- PROJECT 4: A-37 -->
-    <article class="project" id="p-a37">
-      <div class="p-text">
-        <div class="p-meta mono"><span>Cal Poly Pomona · ARO 2011L</span><span>Jan 2026 – May 2026</span></div>
-        <h3>A-37 Design &amp; F-22 Wind/Water Tunnel Testing</h3>
-        <span class="role">Deputy Team Lead, Systems Engineering</span>
-        <h4 class="phase"><span class="mono">PHASE 1</span>Cessna A-37 Dragonfly design cycle</h4>
-        <ul>
-          <li>Derived system-level and derived requirements from the mission timeline; applied functional analysis to down-select from three candidate architectures to a T-37 trainer conversion.</li>
-          <li>Built weighted trade matrices, risk cubes, and Simcenter simulations; presented the CoDR and PDR to the professor and 20+ students.</li>
-        </ul>
-        <h4 class="phase"><span class="mono">PHASE 2</span>F-22 wind and water tunnel testing</h4>
-        <ul>
-          <li>Tested a 2.5%-scale F-22 model on a strain-gauge sting balance in the Cal Poly Pomona low-speed wind tunnel from −8° to 36° AoA and −8° to 12° yaw at three Reynolds numbers (2.2–3.9 × 10⁵), using tufts for flow visualization.</li>
-          <li>Tested a 0.94%-scale F-22 model in the water tunnel with dye injection from 0° to 40° AoA at 1, 2.5, and 5 in/s.</li>
-          <li>Found C<sub>L,max</sub> ≈ 1.25 and a negative C<sub>M</sub> indicating static stability; tufts and dye showed chine vortices producing lift up to ~35° AoA, well past wing stall near 16°.</li>
-          <li>Authored the report's theory section on Reynolds number scaling, force and moment reduction, and performance coefficients.</li>
-        </ul>
-        <div class="metrics">
-          <span class="metric">CoDR + PDR · 20+ audience</span>
-          <span class="metric">3 architectures → 1</span>
-          <span class="metric">Wind tunnel −8° to 36°</span>
-          <span class="metric">Water tunnel 0° to 40°</span>
-          <span class="metric">Lift to ~35° AoA</span>
+    <article class="case" id="p-a37">
+      <div class="case-head">
+        <div class="case-cover"><img src="a37-team-wind-tunnel.jpg" alt="" loading="lazy"><span class="case-n mono">04</span></div>
+        <div class="case-info">
+          <div class="p-meta mono"><span>Cal Poly Pomona · ARO 2011L</span><span>Jan 2026 – Jun 2026</span></div>
+          <h3>A-37 Design & F-22 Wind/Water Tunnel Testing</h3>
+          <span class="role">Deputy Team Lead, Systems Engineering</span>
+          <p class="hook">Co-led a 7-person team from mission requirements to a PDR, then tested scale F-22 models in the wind and water tunnels.</p>
+          <div class="metrics"><span class="metric">7-person team</span><span class="metric">3 architectures → 1</span><span class="metric">C<sub>L,max</sub> ≈ 1.25</span><span class="metric">80+ page report</span></div>
+          <button type="button" class="case-toggle" aria-expanded="false" aria-controls="p-a37-body"><span class="t-label">Read the story</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="tools"><span>Simcenter</span><span>Trade studies</span><span>Wind tunnel</span><span>Water tunnel</span><span>Sting balance</span><span>Excel</span></div>
       </div>
-      <div class="p-figs">
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="a37-team-wind-tunnel.jpg"><img src="a37-team-wind-tunnel.jpg" alt="The design team standing in front of the Cal Poly wind tunnel with the F-22 model in the test section"></button>
-          <figcaption><b>FIG 4.1</b>Team 2 at the Cal Poly Pomona low-speed wind tunnel</figcaption>
-        </figure>
-        <figure class="fig">
-          <button class="frame" type="button" data-file="a37-candidate-architectures.jpg"><img src="a37-candidate-architectures.jpg" alt="Three candidate architectures compared: A-37a Dragonfly, LGAH-1 rotorcraft and B-11 Strikeforce"></button>
-          <figcaption><b>FIG 4.2</b>Three candidate architectures for feasibility analysis</figcaption>
-        </figure>
-        <figure class="fig">
-          <button class="frame" type="button" data-file="a37-system-requirements.jpg"><img src="a37-system-requirements.jpg" alt="Table of system-level requirements with validation methods"></button>
-          <figcaption><b>FIG 4.3</b>System-level requirements and validation methods</figcaption>
-        </figure>
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="a37-selected-architecture.jpg"><img src="a37-selected-architecture.jpg" alt="Selected architecture: A-37 Dragonfly converted from the T-37 trainer with twin J-85 turbojets, eight hardpoints and wingtip tanks"></button>
-          <figcaption><b>FIG 4.4</b>Selected architecture: A-37 Dragonfly, converted from the T-37 trainer</figcaption>
-        </figure>
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="f22-water-tunnel-20deg.jpg"><img src="f22-water-tunnel-20deg.jpg" alt="Three views of the F-22 water tunnel model at 20 degrees angle of attack and 2.5 inches per second, labeled with vortex formation, vortex burst point, separated flow, turbulent flow and wingtip separation"></button>
-          <figcaption><b>FIG 4.5</b>Water tunnel at α = 20°, 2.5 in/s: vortex formation, burst and flow separation</figcaption>
-        </figure>
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="f22-tunnel-models.png"><img src="f22-tunnel-models.png" alt="Drawings of the two test models: the 0.94%-scale water tunnel model with dye orifices, and the 2.5%-scale wind tunnel model in the 3.33 ft test section with tuft locations"></button>
-          <figcaption><b>FIG 4.6</b>Test models: water tunnel (dye orifices) and wind tunnel (tuft locations)</figcaption>
-        </figure>
-        <figure class="fig wide">
-          <button class="frame" type="button" data-file="f22-wind-tunnel-tufts-aoa.jpg"><img src="f22-wind-tunnel-tufts-aoa.jpg" alt="Four top views of the tufted F-22 wind tunnel model at 0, 12, 20 and 36 degrees angle of attack, showing tufts going from quiet to random on the wing while the chine tufts keep spinning"></button>
-          <figcaption><b>FIG 4.7</b>Wind tunnel tufts at 59 ft/s, α = 0° to 36°: the wing stalls while the chine vortex keeps producing lift</figcaption>
-        </figure>
-      </div>
+      <div class="case-body" id="p-a37-body"><div class="case-inner"><div class="case-pad">
+        <div class="story"><p>ARO 2011L ran in two halves: a full systems engineering design cycle on a Cessna A-37 Dragonfly redesign, then wind and water tunnel testing of scale F-22 models. As Deputy Team Lead for systems engineering on a 7-member team, I helped drive the design decisions in the first half and the test campaign in the second.</p><p>We derived system-level and derived requirements from the mission timeline, then used functional analysis, weighted trade matrices, risk cubes and Simcenter simulations to down-select from three architectures to a T-37 trainer conversion. For testing, we ran a 2.5%-scale F-22 on a 6-component sting balance from −8° to 36° AoA and −8° to 12° yaw at three Reynolds numbers, and a 0.94%-scale model in the water tunnel with dye injection from 0° to 40° AoA at 1, 2.5 and 5 in/s.</p><p class="outcome">We presented the CoDR and PDR to the professor and 20+ students. The tunnel data showed C<sub>L,max</sub> ≈ 1.25 and static stability, and the tufts and dye showed the chine vortices kept producing lift to ~35° AoA, well past wing stall near 16°. I wrote the theory section of our 80+ page report.</p></div>
+        <div class="team-note"><span class="mono">WORKING AS A TEAM</span><p>Co-leading meant keeping seven people aligned through two very different halves of the course: design reviews in the first, and test planning, data reduction and an 80+ page report in the second.</p></div>
+        <div class="tools"><span>Simcenter</span><span>Trade studies</span><span>Risk cubes</span><span>Wind tunnel</span><span>Water tunnel</span><span>Sting balance</span></div>
+        <div class="gallery"><figure class="fig g-tile" style="--ar:1.77"><button class="frame" type="button" data-file="a37-candidate-architectures.jpg"><img src="a37-candidate-architectures.jpg" alt="Three candidate architectures compared: A-37a Dragonfly, LGAH-1 rotorcraft and B-11 Strikeforce" loading="lazy"></button><figcaption><b>FIG 4.1</b>Three candidate architectures for feasibility analysis</figcaption></figure><figure class="fig g-tile" style="--ar:1.76"><button class="frame" type="button" data-file="a37-system-requirements.jpg"><img src="a37-system-requirements.jpg" alt="Table of system-level requirements with validation methods" loading="lazy"></button><figcaption><b>FIG 4.2</b>System-level requirements and validation methods</figcaption></figure><figure class="fig g-tile" style="--ar:1.76"><button class="frame" type="button" data-file="a37-selected-architecture.jpg"><img src="a37-selected-architecture.jpg" alt="Selected architecture: A-37 Dragonfly converted from the T-37 trainer with twin J-85 turbojets, eight hardpoints and wingtip tanks" loading="lazy"></button><figcaption><b>FIG 4.3</b>Selected architecture: A-37 Dragonfly, converted from the T-37 trainer</figcaption></figure><figure class="fig g-strip" style="--ar:4.33"><button class="frame" type="button" data-file="f22-water-tunnel-20deg.jpg"><img src="f22-water-tunnel-20deg.jpg" alt="Three views of the F-22 water tunnel model at 20 degrees angle of attack and 2.5 inches per second, labeled with vortex formation, vortex burst point, separated flow, turbulent flow and wingtip separation" loading="lazy"></button><figcaption><b>FIG 4.4</b>Water tunnel at α = 20°, 2.5 in/s: vortex formation, burst and flow separation</figcaption></figure><figure class="fig g-strip" style="--ar:2.46"><button class="frame" type="button" data-file="f22-tunnel-models.png"><img src="f22-tunnel-models.png" alt="Drawings of the two test models: the 0.94%-scale water tunnel model with dye orifices, and the 2.5%-scale wind tunnel model in the 3.33 ft test section with tuft locations" loading="lazy"></button><figcaption><b>FIG 4.5</b>Test models: water tunnel (dye orifices) and wind tunnel (tuft locations)</figcaption></figure><figure class="fig g-strip" style="--ar:2.39"><button class="frame" type="button" data-file="f22-wind-tunnel-tufts-aoa.jpg"><img src="f22-wind-tunnel-tufts-aoa.jpg" alt="Four top views of the tufted F-22 wind tunnel model at 0, 12, 20 and 36 degrees angle of attack, showing tufts going from quiet to random on the wing while the chine tufts keep spinning" loading="lazy"></button><figcaption><b>FIG 4.6</b>Wind tunnel tufts at 59 ft/s, α = 0° to 36°: the wing stalls while the chine vortex keeps producing lift</figcaption></figure></div>
+      </div></div></div>
     </article>
   </section>
 
@@ -761,13 +817,14 @@ section { border-top-color: transparent; }
         <div class="job-head">
           <img class="logo" src="logo-xmy.png" alt="XMY Auto Parts logo" width="48" height="48">
           <div>
-            <h3>Data &amp; Cataloging Assistant</h3>
-            <span class="org">XMY Auto Parts · Part-time</span>
+            <h3>Catalog Data Specialist</h3>
+            <span class="org">XMY Autoparts · Part-time</span>
           </div>
         </div>
         <ul class="job-list">
-            <li>Resolved ~10,000 vehicle application overlap errors by tracing root causes with OEM part numbers and XLOOKUP.</li>
-            <li>Maintained OEM interchange mappings with NAPA, AutoZone, and Centric and co-wrote standard operating procedures.</li>
+            <li>Maintained XMY’s product catalog in JNP PartCat and exported ACES fitment and PIES product data files to aftermarket customers including NAPA, PowerStop, and O’Reilly.</li>
+            <li>Resolved ~10,000 fitment overlap errors by tracing each to its root cause, and created 300+ new XMY part numbers under a numbering logic I developed to expand coverage.</li>
+            <li>Researched and mapped interchanges to NAPA, Centric, O’Reilly, and AIMCO, ordered OEM samples for factory production, and co-wrote SOPs with the warehouse supervisor for a 10-person team.</li>
           </ul>
       </div>
     </div>
@@ -778,11 +835,11 @@ section { border-top-color: transparent; }
     <div class="skills">
       <div class="skill-group">
         <h3>Analysis &amp; simulation</h3>
-        <div class="chips"><span class="chip">Finite Element Analysis (FEA)</span><span class="chip">Computational Fluid Dynamics (CFD)</span><span class="chip">Simcenter Femap/Nastran</span><span class="chip">ANSYS Fluent</span><span class="chip">OpenVSP/VSPAERO</span><span class="chip">XFOIL/JavaFoil</span><span class="chip">MATLAB/Simulink</span></div>
+        <div class="chips"><span class="chip">Finite Element Analysis (FEA)</span><span class="chip">Computational Fluid Dynamics (CFD)</span><span class="chip">Simcenter Femap/Nastran</span><span class="chip">ANSYS Fluent</span><span class="chip">ANSYS Mechanical (FEA)</span><span class="chip">Structural hand calculations</span><span class="chip">Wind and water tunnel testing</span><span class="chip">OpenVSP/VSPAERO</span><span class="chip">XFOIL/JavaFoil</span><span class="chip">MATLAB/Simulink</span></div>
       </div>
       <div class="skill-group">
         <h3>Design &amp; hardware</h3>
-        <div class="chips"><span class="chip">CATIA (3DEXPERIENCE)</span><span class="chip">Part and Assembly Design</span><span class="chip">Generative Shape Design (surfacing)</span><span class="chip">Sheet Metal Design</span><span class="chip">Drafting and DXF flat patterns</span><span class="chip">SolidWorks</span><span class="chip">Autodesk Fusion 360</span><span class="chip">3DEXPERIENCE</span><span class="chip">CAD and component design</span><span class="chip">Hardware assembly</span><span class="chip">Arduino</span><span class="chip">Structures testing and data analysis</span></div>
+        <div class="chips"><span class="chip">CATIA (3DEXPERIENCE)</span><span class="chip">Part and Assembly Design</span><span class="chip">Generative Shape Design (surfacing)</span><span class="chip">Sheet Metal Design</span><span class="chip">Drafting and DXF flat patterns</span><span class="chip">SolidWorks</span><span class="chip">Autodesk Fusion 360</span><span class="chip">3DEXPERIENCE</span><span class="chip">CAD and component design</span><span class="chip">Hardware assembly</span><span class="chip">Arduino (C/C++)</span><span class="chip">Structures testing and data analysis</span></div>
       </div>
       <div class="skill-group">
         <h3>Systems engineering</h3>
@@ -790,7 +847,7 @@ section { border-top-color: transparent; }
       </div>
       <div class="skill-group">
         <h3>Tools &amp; programming</h3>
-        <div class="chips"><span class="chip">Microsoft Excel</span><span class="chip">SharePoint</span><span class="chip">Notion</span><span class="chip">Python (introductory)</span></div>
+        <div class="chips"><span class="chip">MS Office (Excel, Word, PowerPoint)</span><span class="chip">SharePoint</span><span class="chip">Notion</span><span class="chip">Python (introductory)</span></div>
       </div>
     </div>
   </section>
@@ -875,5 +932,36 @@ section { border-top-color: transparent; }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
 </script>
+<script>
+(function () {
+  var cases = Array.prototype.slice.call(document.querySelectorAll(".case"));
+  var all = document.getElementById("expandAll");
+  function set(c, open) {
+    c.classList.toggle("open", open);
+    var b = c.querySelector(".case-toggle");
+    b.setAttribute("aria-expanded", open);
+    b.querySelector(".t-label").textContent = open ? "Close story" : "Read the story";
+    if (all) all.textContent = cases.every(function (x) { return x.classList.contains("open"); }) ? "Collapse all stories" : "Expand all stories";
+  }
+  cases.forEach(function (c) {
+    c.querySelector(".case-head").addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      set(c, !c.classList.contains("open"));
+    });
+  });
+  if (all) all.addEventListener("click", function () {
+    var openAll = !cases.every(function (x) { return x.classList.contains("open"); });
+    cases.forEach(function (c) { set(c, openAll); });
+  });
+  function openFromHash() {
+    var c = location.hash && document.getElementById(location.hash.slice(1));
+    if (c && c.classList.contains("case")) set(c, true);
+  }
+  addEventListener("hashchange", openFromHash); openFromHash();
+  if (cases[0] && !location.hash) set(cases[0], true);
+  addEventListener("beforeprint", function () { cases.forEach(function (c) { c.classList.add("open"); }); });
+})();
+</script>
+
 </body>
 </html>
